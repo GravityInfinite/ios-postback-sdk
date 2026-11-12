@@ -10,6 +10,8 @@
 
 @interface GravityPostbackConfig : NSObject
 
+@property(nonatomic,strong)NSString * _Nullable channel;
+
 @property(nonatomic,assign)BOOL enableTapTap;
 @property(nonatomic,assign)BOOL enableByteDance;
 @property(nonatomic,assign)BOOL enableGDT;
@@ -19,7 +21,6 @@
 @property(nonatomic,assign)BOOL enableIdfa;
 @property(nonatomic,assign)BOOL isPortrait;
 
-@property(nonatomic,strong)NSString * _Nullable gravityChannel;
 @property(nonatomic,strong)NSString * _Nullable gravityClientId;
 @property(nonatomic,strong)NSString * _Nullable gravityClientName;
 @property(nonatomic,strong)NSString * _Nullable gravityAccessToken;
@@ -34,7 +35,6 @@
 @property(nonatomic,assign)BOOL tapNeedAnalytics;   // 是否启用本 SDK 的 TapDB 数据分析上报（外部接入 TapTap 但不需要统计时设 NO）
 @property(nonatomic,strong)NSString * _Nullable tapClientId;
 @property(nonatomic,strong)NSString * _Nullable tapClientToken;
-@property(nonatomic,strong)NSString * _Nullable tapAnalyticsChannel;
 @property(nonatomic,assign)BOOL tapAutoIAPEventEnabled;
 
 @property(nonatomic,strong)NSMutableArray * _Nullable dryRunEventNames;
