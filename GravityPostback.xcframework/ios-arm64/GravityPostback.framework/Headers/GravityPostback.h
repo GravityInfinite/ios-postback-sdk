@@ -15,6 +15,7 @@
 @property(nonatomic,assign)BOOL enableTapTap;
 @property(nonatomic,assign)BOOL enableByteDance;
 @property(nonatomic,assign)BOOL enableGDT;
+@property(nonatomic,assign)BOOL enableBaidu;
 
 
 @property(nonatomic,assign)BOOL enableLog;
@@ -29,6 +30,10 @@
 
 @property(nonatomic,strong)NSString * _Nullable gdtUserActionSetId;
 @property(nonatomic,strong)NSString * _Nullable gdtAppSecretKey;
+
+// 百度归因（oCPX 转化追踪）配置
+@property(nonatomic,strong)NSString * _Nullable baiduUserActionSetId;
+@property(nonatomic,strong)NSString * _Nullable baiduAppSecretKey;
 
 // TapTap 配置
 @property(nonatomic,assign)BOOL tapNeedInit;        // 是否由本 SDK 初始化 TapTapSdk（外部已初始化时设 NO，避免重复 init）
