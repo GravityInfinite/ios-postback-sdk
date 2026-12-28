@@ -99,6 +99,9 @@ typedef NS_ENUM(NSInteger, GravityPostbackFunctionType) {
 
 @protocol GravityPostbackBaseDelegate <NSObject>
 
+- (NSString *_Nullable)sdkId;
+- (NSObject *_Nullable)sdkInstance;
+
 - (void)initSDK:(GravityPostbackConfig * _Nullable)config;
 
 - (void)application:(UIApplication *_Nullable)application didFinishLaunchingWithOptions:(NSDictionary *_Nullable)launchOptions ;
@@ -116,6 +119,10 @@ typedef NS_ENUM(NSInteger, GravityPostbackFunctionType) {
 
 @end
 
+@protocol GravityPostbackInitListener <NSObject>
+- (void)onInitSuccess:(NSString * _Nullable)sdkId data:(NSDictionary * _Nullable)data;
+- (void)onInitFail:(NSString * _Nullable)sdkId data:(NSString * _Nullable)data;
+@end
 
 @interface GravityPostbackLog : NSObject
 +(void)setDebug:(BOOL)debug;
@@ -130,6 +137,10 @@ typedef NS_ENUM(NSInteger, GravityPostbackFunctionType) {
 
 @interface GravityPostback : NSObject
 + (void)initSDK:(GravityPostbackConfig * _Nullable)config;
+
++ (void)loadSdkInitCallBack:(id<GravityPostbackInitListener> _Nullable)callback;
+
++ (NSObject *_Nullable)fetchSdkInstance:(NSString * _Nullable)sdkId;
 
 + (void)application:(UIApplication *_Nullable)application didFinishLaunchingWithOptions:(NSDictionary *_Nullable)launchOptions ;
 
@@ -206,4 +217,6 @@ typedef NS_ENUM(NSInteger, GravityPostbackFunctionType) {
 
 + (NSObject*_Nullable)callModule:(GravityPostbackModuleType) fromModuleType to:(GravityPostbackModuleType)toModuleType func:(GravityPostbackFunctionType)functionType properties:(NSArray *_Nullable)properties;
 + (NSObject*_Nullable)callModule:(NSString *_Nullable) fromSdkId to:(NSString*_Nullable)toSdkId funName:(NSString*_Nullable)functionName func:(GravityPostbackFunctionType)functionType properties:(NSArray *_Nullable)properties;
++ (void)callBackInitSuccess:(NSString *_Nullable) sdkId data:(NSDictionary *_Nullable)data;
++ (void)callBackInitFail:(NSString *_Nullable) sdkId data:(NSString *_Nullable)data;
 @end
